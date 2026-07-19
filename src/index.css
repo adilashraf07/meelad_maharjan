@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #0E2A21;
+  background-image: radial-gradient(circle at 50% 0%, #153D30 0%, #0E2A21 55%);
+  background-attachment: fixed;
+  color: #F7EEDB;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #D9A93B;
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #235A47 transparent;
+}
+
+/* Mosque-arcade silhouette — a quiet architectural signature used to frame
+   the header and bottom nav, evoking Madeena's arched colonnades. */
+.arcade-edge {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M1,14 L1,9 C1,3.5 7,1.5 20,1.5 C33,1.5 39,3.5 39,9 L39,14' fill='none' stroke='%23D9A93B' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: 40px 14px;
+}
+.arcade-edge-top {
+  background-position: top center;
+  transform: scaleY(-1);
+}
+
+/* Faint eight-point star lattice, felt more than seen — a nod to Madeena's
+   geometric tilework without competing with the data on screen. */
+.geometric-veil {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23D9A93B' stroke-width='0.6'%3E%3Cpath d='M28 4 L34 22 L52 28 L34 34 L28 52 L22 34 L4 28 L22 22 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.05;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
