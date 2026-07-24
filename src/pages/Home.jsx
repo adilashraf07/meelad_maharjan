@@ -30,15 +30,21 @@ export default function Home() {
         />
       }
     >
-      {summary.loading ? (
-        <LoadingState label="Fetching the latest numbers…" />
-      ) : summary.error ? (
+      {summary.error ? (
         <ErrorState message={summary.error} onRetry={summary.reload} />
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 mb-6">
-            <StatCard label="Participants" value={summary.data.totalParticipants} />
-            <StatCard label="Event entries" value={summary.data.totalEventRegistrations} />
+            {summary.loading ? (
+              [1, 2].map((key) => (
+                <div key={key} className="h-20 rounded-tag bg-ink-surface animate-pulse" />
+              ))
+            ) : (
+              <>
+                <StatCard label="Participants" value={summary.data.totalParticipants} />
+                <StatCard label="Event entries" value={summary.data.totalEventRegistrations} />
+              </>
+            )}
           </div>
 
           {latestPoster && (
@@ -61,12 +67,16 @@ export default function Home() {
 
           <SectionLabel>By category</SectionLabel>
           <div className="grid grid-cols-2 gap-3 mb-6">
-            {Object.entries(summary.data.participantsByCategory || {}).map(([cat, count]) => (
-              <div key={cat} className="bg-ink-surface rounded-tag px-4 py-3 border border-ink-line">
-                <div className="text-muted text-xs uppercase tracking-wide">{cat}</div>
-                <div className="font-mono font-bold text-xl tabular-nums mt-0.5">{count}</div>
-              </div>
-            ))}
+            {summary.loading
+              ? [1, 2, 3, 4].map((key) => (
+                  <div key={key} className="h-16 rounded-tag bg-ink-surface animate-pulse" />
+                ))
+              : Object.entries(summary.data.participantsByCategory || {}).map(([cat, count]) => (
+                  <div key={cat} className="bg-ink-surface rounded-tag px-4 py-3 border border-ink-line">
+                    <div className="text-muted text-xs uppercase tracking-wide">{cat}</div>
+                    <div className="font-mono font-bold text-xl tabular-nums mt-0.5">{count}</div>
+                  </div>
+                ))}
           </div>
 
           <div className="flex items-center justify-between mb-2">
