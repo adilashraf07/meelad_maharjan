@@ -31,7 +31,11 @@ export default function Posters() {
       actions={<LiveStatus lastUpdated={lastUpdated} refreshing={refreshing} onRefresh={reload} />}
     >
       {loading ? (
-        <LoadingState label="Fetching posters…" />
+        <div className="grid grid-cols-2 gap-3">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="rounded-tag overflow-hidden border border-ink-line bg-ink-surface aspect-[3/4] animate-pulse" />
+          ))}
+        </div>
       ) : error ? (
         <ErrorState message={error} onRetry={reload} />
       ) : posters.length === 0 ? (
