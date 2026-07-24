@@ -8,7 +8,7 @@ import LiveStatus from '../components/LiveStatus';
 import { LoadingState, ErrorState, EmptyState } from '../components/States';
 
 export default function Posters() {
-  const { data, loading, error, reload, lastUpdated, refreshing } = useLiveData(() => api.posters(), []);
+  const { data, loading, error, reload, lastUpdated, refreshing } = useLiveData(() => api.posters(), [], 'posters');
   const { markSeen } = usePosterAlert();
   const [openPoster, setOpenPoster] = useState(null);
 

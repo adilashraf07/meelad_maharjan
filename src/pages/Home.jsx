@@ -8,9 +8,9 @@ import { LoadingState, ErrorState } from '../components/States';
 import { Link } from 'react-router-dom';
 
 export default function Home() {
-  const summary = useLiveData(() => api.summary(), []);
-  const groupLb = useLiveData(() => api.groupLeaderboard(), []);
-  const posters = useLiveData(() => api.posters(), []);
+  const summary = useLiveData(() => api.summary(), [], 'summary');
+  const groupLb = useLiveData(() => api.groupLeaderboard(), [], 'groupLeaderboard');
+  const posters = useLiveData(() => api.posters(), [], 'posters');
   const latestPoster = (posters.data || [])
     .filter((p) => String(p.Published || 'Yes').toLowerCase() !== 'no')
     .sort((a, b) => new Date(b.Date || 0) - new Date(a.Date || 0))[0];
