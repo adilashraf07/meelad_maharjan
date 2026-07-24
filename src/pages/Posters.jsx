@@ -12,15 +12,17 @@ export default function Posters() {
   const { markSeen } = usePosterAlert();
   const [openPoster, setOpenPoster] = useState(null);
 
-  useEffect(() => {
-    markSeen();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
-
   const posters = (data || [])
     .filter((p) => String(p.Published || 'Yes').toLowerCase() !== 'no')
     .slice()
     .sort((a, b) => new Date(b.Date || 0) - new Date(a.Date || 0));
+
+  useEffect(() => {
+    if (posters.length > 0) {
+      markSeen(posters);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [posters]);
 
   return (
     <Screen

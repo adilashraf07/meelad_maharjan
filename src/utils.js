@@ -8,11 +8,18 @@ export function toDirectImageUrl(url) {
   if (!url) return url;
   const trimmed = String(url).trim();
 
-  const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-  if (fileMatch) return `https://drive.google.com/uc?export=view&id=${fileMatch[1]}`;
+  const googleDriveIdMatch = trimmed.match(
+    /drive\.google\.com\/(?:file\/d\/([^/]+)|open\?id=([^&]+)|thumbnail\?id=([^&]+))/,
+  );
+  if (googleDriveIdMatch) {
+    const id = googleDriveIdMatch[1] || googleDriveIdMatch[2] || googleDriveIdMatch[3];
+    if (id) return `https://drive.google.com/uc?export=view&id=${id}`;
+  }
 
-  const idParamMatch = trimmed.match(/drive\.google\.com\/open\?id=([^&]+)/);
-  if (idParamMatch) return `https://drive.google.com/uc?export=view&id=${idParamMatch[1]}`;
+  const genericDriveIdMatch = trimmed.match(/[?&]id=([^&]+)/);
+  if (genericDriveIdMatch && trimmed.includes('drive.google.com')) {
+    return `https://drive.google.com/uc?export=view&id=${genericDriveIdMatch[1]}`;
+  }
 
   if (trimmed.includes('drive.google.com/uc')) return trimmed;
 
